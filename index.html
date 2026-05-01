@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Holešovický pub | Tradiční hospoda v Praze 7</title>
+    <!-- Google Fonts & Font Awesome -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&family=Cormorant+Garamond:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- AOS Library -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0c0a08;
+            color: #f2e8de;
+            overflow-x: hidden;
+        }
+
+        /* animated background with warm industrial vibe */
+        .animated-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            background: radial-gradient(ellipse at 30% 40%, #2a1f18, #0a0705);
+        }
+
+        .animated-bg::before {
+            content: "";
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: repeating-linear-gradient(45deg, rgba(200, 100, 50, 0.03) 0px, rgba(200, 100, 50, 0.03) 2px, transparent 2px, transparent 12px);
+            pointer-events: none;
+        }
+
+        /* floating particles - beer bubbles */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        .bubble {
+            position: absolute;
+            background: rgba(220, 140, 70, 0.12);
+            border-radius: 60% 40% 70% 30%;
+            box-shadow: 0 0 6px rgba(220, 120, 50, 0.3);
+            animation: floatBeer 20s infinite ease-in-out;
+        }
+
+        @keyframes floatBeer {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            15% {
+                opacity: 0.45;
+            }
+            85% {
+                opacity: 0.25;
+            }
+            100% {
+                transform: translateY(-10vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        ::-webkit-scrollbar {
+            width: 5px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #1f1814;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #b85c34;
+            border-radius: 20px;
+        }
+
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 0 36px;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 22px;
+            }
+        }
+
+        h1, h2, h3 {
+            font-family: 'Cormorant Garamond', serif;
+        }
+
+        h2 {
+            font-size: 3rem;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+            margin-bottom: 1.5rem;
+            border-left: 5px solid #c46a43;
+            padding-left: 1.2rem;
+        }
+
+        @media (max-width: 680px) {
+            h2 {
+                font-size: 2.2rem;
+                border-left-width: 4px;
+                padding-left: 0.9rem;
+            }
+        }
+
+        /* language switcher */
+        .lang-bar {
+            position: fixed;
+            top: 24px;
+            right: 30px;
+            z-index: 1100;
+            background: rgba(18, 14, 11, 0.85);
+            backdrop-filter: blur(14px);
+            border-radius: 60px;
+            padding: 6px 18px;
+            display: flex;
+            gap: 10px;
+            border: 1px solid rgba(196, 106, 67, 0.45);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        .lang-btn {
+            background: none;
+            border: none;
+            font-weight: 600;
+            font-size: 0.85rem;
+            font-family: 'Inter', sans-serif;
+            cursor: pointer;
+            color: #e6d8ce;
+            padding: 5px 10px;
+            border-radius: 30px;
+            transition: 0.2s;
+        }
+
+        .lang-btn.active {
+            background: #c46a43;
+            color: #0f0b08;
+            box-shadow: 0 0 8px #e68961;
+        }
+
+        .lang-btn:hover:not(.active) {
+            background: rgba(196, 106, 67, 0.35);
+            color: #fff;
+        }
+
+        /* hero section with mega animation */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            flex-direction: column;
+        }
+
+        .hero-inner {
+            max-width: 1000px;
+            padding: 2rem;
+            animation: cinematicReveal 1.4s cubic-bezier(0.2, 0.9, 0.3, 1.1) forwards;
+        }
+
+        @keyframes cinematicReveal {
+            0% {
+                opacity: 0;
+                transform: scale(0.94) translateY(40px);
+                clip-path: inset(0 0 100% 0);
+            }
+            40% {
+                opacity: 0.9;
+                clip-path: inset(0 0 0 0);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+                clip-path: inset(0 0 0 0);
+            }
+        }
+
+        .hero h1 {
+            font-size: 5.5rem;
+            font-weight: 700;
+            font-family: 'Cormorant Garamond', serif;
+            background: linear-gradient(135deg, #fff4eb, #e2bc9e, #dd8f68);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            letter-spacing: -0.02em;
+            margin-bottom: 0.6rem;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 3.2rem;
+            }
+        }
+
+        .hero-sub {
+            font-size: 1.3rem;
+            font-weight: 400;
+            color: #e2c2a8;
+            margin-bottom: 1.8rem;
+            border-top: 1px dashed rgba(196, 106, 67, 0.5);
+            display: inline-block;
+            padding-top: 0.7rem;
+        }
+
+        .btn-primary {
+            background: #bb623f;
+            color: #130e0b;
+            font-weight: 700;
+            padding: 14px 40px;
+            border-radius: 80px;
+            text-decoration: none;
+            display: inline-block;
+            letter-spacing: 0.3px;
+            transition: 0.25s;
+            font-size: 1rem;
+            box-shadow: 0 8px 18px rgba(0,0,0,0.3);
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-primary:hover {
+            background: #d97f59;
+            transform: scale(1.02);
+            box-shadow: 0 10px 22px rgba(187, 98, 63, 0.5);
+        }
+
+        /* card layout */
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+
+        .card {
+            background: rgba(30, 24, 20, 0.7);
+            backdrop-filter: blur(8px);
+            border-radius: 32px;
+            padding: 2rem 1.8rem;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(200, 110, 70, 0.2);
+            box-shadow: 0 15px 30px -12px rgba(0,0,0,0.5);
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            border-color: #c46a43;
+            background: rgba(45, 36, 30, 0.85);
+        }
+
+        .card i {
+            font-size: 2.5rem;
+            color: #cc7b58;
+            margin-bottom: 1rem;
+        }
+
+        .card h3 {
+            font-size: 1.8rem;
+            font-weight: 600;
+            margin-bottom: 0.6rem;
+        }
+
+        .assort-list {
+            list-style: none;
+            margin-top: 1rem;
+        }
+        .assort-list li {
+            margin: 0.65rem 0;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .assort-list li i {
+            font-size: 0.9rem;
+            width: 24px;
+            color: #de936e;
+        }
+
+        /* map container */
+        .map-container {
+            border-radius: 36px;
+            overflow: hidden;
+            margin: 2.5rem 0 2rem;
+            border: 1px solid rgba(187, 98, 63, 0.45);
+            box-shadow: 0 20px 35px -10px black;
+        }
+        iframe {
+            width: 100%;
+            height: 430px;
+            border: 0;
+            display: block;
+        }
+
+        footer {
+            text-align: center;
+            padding: 2.5rem 0 2rem;
+            border-top: 1px solid rgba(255,255,255,0.07);
+            margin-top: 2rem;
+            font-size: 0.85rem;
+            color: #c9b6a6;
+        }
+
+        section {
+            margin: 6rem 0;
+        }
+
+        /* preloader */
+        .preloader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #0a0705;
+            z-index: 10000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            transition: opacity 0.9s ease, visibility 0.5s;
+        }
+        .preloader.hide {
+            opacity: 0;
+            visibility: hidden;
+        }
+        .preloader-brand {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 3.5rem;
+            font-weight: 600;
+            color: #ffe0ce;
+            letter-spacing: 5px;
+            animation: softPulse 1.5s infinite;
+        }
+        @keyframes softPulse {
+            0% { text-shadow: 0 0 0px #bd7a5a; opacity: 0.8; }
+            100% { text-shadow: 0 0 18px #bd7a5a, 0 0 4px #bb623f; opacity: 1; }
+        }
+        .loader {
+            width: 150px;
+            height: 2px;
+            background: #2e241f;
+            border-radius: 4px;
+            margin-top: 25px;
+            overflow: hidden;
+        }
+        .loader::after {
+            content: '';
+            width: 45%;
+            height: 100%;
+            background: #ce7f5a;
+            display: block;
+            animation: loadingAnim 1s infinite;
+        }
+        @keyframes loadingAnim {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(220%); }
+        }
+
+        .badge-pub {
+            background: rgba(200, 110, 70, 0.25);
+            display: inline-block;
+            padding: 6px 20px;
+            border-radius: 50px;
+            font-size: 0.75rem;
+            letter-spacing: 0.5px;
+            margin-bottom: 1rem;
+        }
+
+        @media (max-width: 500px) {
+            .lang-bar {
+                top: 18px;
+                right: 18px;
+                padding: 5px 12px;
+            }
+            .lang-btn {
+                font-size: 0.68rem;
+                padding: 3px 6px;
+            }
+        }
+
+        .highlight {
+            color: #e68961;
+        }
+    </style>
+</head>
+<body>
+
+<div class="animated-bg"></div>
+<div class="particles" id="particlesContainer"></div>
+
+<!-- PRELOADER MEGA ANIMATION -->
+<div class="preloader" id="preloader">
+    <div class="preloader-brand">HOLEŠOVICKÝ PUB</div>
+    <div class="loader"></div>
+    <div style="margin-top: 15px; font-size: 0.75rem; letter-spacing: 2px;">tradiční česká hospoda · pivo · sport · pohoda</div>
+</div>
+
+<!-- LANGUAGE BAR -->
+<div class="lang-bar">
+    <button class="lang-btn" data-lang="cs">ČESKY</button>
+    <button class="lang-btn" data-lang="en">ENGLISH</button>
+    <button class="lang-btn" data-lang="de">DEUTSCH</button>
+    <button class="lang-btn" data-lang="ru">РУССКИЙ</button>
+</div>
+
+<div class="container">
+    <!-- INTRO HERO -->
+    <section class="hero">
+        <div class="hero-inner">
+            <div class="badge-pub" data-i18n="badge">🍺 tradiční hospoda v Holešovicích</div>
+            <h1>HOLEŠOVICKÝ<br>PUB</h1>
+            <div class="hero-sub" data-i18n="hero-tagline">Staropramen · Sportovní přenosy · Domácí atmosféra</div>
+            <a href="#map-local" class="btn-primary" data-i18n="btn-visit">📍 NAVŠTÍVIT MAPU & PROSTOR</a>
+            <div style="margin-top: 32px;" data-i18n="temp-msg">⭐ Denně 14:00 – 02:00 (pá+so do 03:00) | pravé české pivo a pohodové posezení</div>
+        </div>
+    </section>
+
+    <!-- VÝHODY / ADVANTAGES -->
+    <section data-aos="fade-up">
+        <h2 data-i18n="advantages-title">✨ Proč zrovna k nám</h2>
+        <div class="grid-3">
+            <div class="card" data-aos="zoom-in" data-aos-delay="80">
+                <i class="fas fa-beer"></i>
+                <h3 data-i18n="adv-1-title">Pivo jako od mistra</h3>
+                <p data-i18n="adv-1-desc">Točený Staropramen 11°, nefiltrovaný ležák i nealko. Každý půllitr načepovaný přesně tak, jak má být – perfektní říz a svěží chuť.</p>
+            </div>
+            <div class="card" data-aos="zoom-in" data-aos-delay="180">
+                <i class="fas fa-futbol"></i>
+                <h3 data-i18n="adv-2-title">Sportovní vášeň</h3>
+                <p data-i18n="adv-2-desc">Dvě velkoformátové TV, přímé přenosy fotbalu, hokeje, MMA i Formule 1. Sledujte svůj tým s přáteli a sklenicí v ruce.</p>
+            </div>
+            <div class="card" data-aos="zoom-in" data-aos-delay="280">
+                <i class="fas fa-glass-cheers"></i>
+                <h3 data-i18n="adv-3-title">Pohoda a přátelský servis</h3>
+                <p data-i18n="adv-3-desc">Dlouhé otevírací hodiny, milá obsluha a uvolněná atmosféra. Kdo nás jednou navštíví, rád se vrací. Domácí prostředí bez zbytečných okázalostí.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- SLUŽBY / SERVICES -->
+    <section data-aos="fade-up">
+        <h2 data-i18n="services-title">🍻 Naše služby</h2>
+        <div class="grid-3">
+            <div class="card" data-aos="flip-left" data-aos-delay="100">
+                <i class="fas fa-chalkboard"></i>
+                <h3 data-i18n="service-1-title">Pravidelné pivní akce</h3>
+                <p data-i18n="service-1-desc">Tématické večery, ochutnávky sezónních speciálů a pivní speciály za skvělé ceny. K tomu utkání, která prostě musíte vidět naživo.</p>
+            </div>
+            <div class="card" data-aos="flip-left" data-aos-delay="200">
+                <i class="fas fa-tv"></i>
+                <h3 data-i18n="service-2-title">Sportovní zóna</h3>
+                <p data-i18n="service-2-desc">Rezervace míst pro větší skupiny fanoušků – sledujte šlágry a důležité zápasy bez obav, že na něco přijdete pozdě.</p>
+            </div>
+            <div class="card" data-aos="flip-left" data-aos-delay="300">
+                <i class="fas fa-drumstick-bite"></i>
+                <h3 data-i18n="service-3-title">Gurmánské pohoštění</h3>
+                <p data-i18n="service-3-desc">Nabídka teplých i studených jídel – pivní speciality, utopence, tlačenka, klobásy a další tradiční pochutiny k pivu.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- SORTIMENT / ASSORTMENT -->
+    <section data-aos="fade-up">
+        <h2 data-i18n="assort-title">📦 Točený ráj & sortiment</h2>
+        <div class="grid-3">
+            <div class="card">
+                <i class="fas fa-beer"></i>
+                <h3 data-i18n="assort-1-title">Pivní speciály</h3>
+                <ul class="assort-list">
+                    <li><i class="fas fa-check"></i> <span data-i18n="assort-1-item1">Staropramen 11° (točený)</span></li>
+                    <li><i class="fas fa-check"></i> <span data-i18n="assort-1-item2">Staropramen Nefiltr</span></li>
+                    <li><i class="fas fa-check"></i> <span data-i18n="assort-1-item3">Staropramen Extra Chmel</span></li>
+                    <li><i class="fas fa-check"></i> <span data-i18n="assort-1-item4">Nealko Staropramen</span></li>
+                </ul>
+            </div>
+            <div class="card">
+                <i class="fas fa-whiskey-glass"></i>
+                <h3 data-i18n="assort-2-title">Lihoviny & drinky</h3>
+                <ul class="assort-list">
+                    <li><i class="fas fa-check"></i> <span data-i18n="assort-2-item1">Široký výběr destilátů (rum, vodka, whisky)</span></li>
+                    <li><i class="fas fa-check"></i> <span data-i18n="assort-2-item2">Míchané drinky za příznivé ceny</span></li>
+                    <li><i class="fas fa-check"></i> <span data-i18n="assort-2-item3">Vinný lístek – moravská i zahraniční vína</span></li>
+                </ul>
+            </div>
+            <div class="card">
+                <i class="fas fa-utensils"></i>
+                <h3 data-i18n="assort-3-title">Ochutnejte k pivu</h3>
+                <ul class="assort-list">
+                    <li><i class="fas fa-check"></i> <span data-i18n="assort-3-item1">Tradiční utopenci s chlebem</span></li>
+                    <li><i class="fas fa-check"></i> <span data-i18n="assort-3-item2">Horké klobásy, tlačenka, sýr</span></li>
+                    <li><i class="fas fa-check"></i> <span data-i18n="assort-3-item3">Nakládaný hermelín a pivní pochutiny</span></li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- GOOGLE MAPS SECTION -->
+    <section id="map-local" data-aos="fade-up">
+        <h2 data-i18n="map-title">📍 Najdete nás v Holešovicích</h2>
+        <div class="map-container">
+            <iframe 
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2560.083153825619!2d14.443829!3d50.103311!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x470b94b6aceede87%3A0x345009bce8765d8d!2sHole%C5%A1ovick%C3%BD%20pub!5e0!3m2!1sen!2scz!4v1743770000000!5m2!1sen!2scz" 
+                allowfullscreen="" 
+                loading="lazy" 
+                referrerpolicy="no-referrer-when-downgrade">
+            </iframe>
+        </div>
+        <div style="text-align: center; margin-top: 8px;">
+            <p><i class="fas fa-map-pin" style="color:#c46a43;"></i> <strong data-i18n="address">Dělnická 541/13, 170 00 Praha 7 - Holešovice, Česko</strong></p>
+            <p style="margin-top: 6px;"><i class="fas fa-phone-alt"></i> +420 725 241 9625 &nbsp;&nbsp;|&nbsp;&nbsp; <i class="far fa-clock"></i> <span data-i18n="hours">Po–Čt 14:00–02:00, Pá–So 14:00–03:00, Ne 14:00–02:00</span></p>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-icon">🍺 ⚽ 🎯</div>
+        <p>© 2025 Holešovický pub — <span data-i18n="footer-tag">tradiční hospoda srdcem</span></p>
+        <div class="footer-note" data-i18n="footer-note">Těšíme se na vás! Pravé české pivo, sportovní přenosy a úsměv na tváři.</div>
+    </footer>
+</div>
+
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+    // MULTI-LANGUAGE DATABASE : CS, EN, DE, RU
+    const translations = {
+        cs: {
+            badge: "🍺 tradiční hospoda v Holešovicích",
+            "hero-tagline": "Staropramen · Sportovní přenosy · Domácí atmosféra",
+            "btn-visit": "📍 NAVŠTÍVIT MAPU & PROSTOR",
+            "temp-msg": "⭐ Denně 14:00 – 02:00 (pá+so do 03:00) | pravé české pivo a pohodové posezení",
+            "advantages-title": "✨ Proč zrovna k nám",
+            "adv-1-title": "Pivo jako od mistra",
+            "adv-1-desc": "Točený Staropramen 11°, nefiltrovaný ležák i nealko. Každý půllitr načepovaný přesně tak, jak má být – perfektní říz a svěží chuť.",
+            "adv-2-title": "Sportovní vášeň",
+            "adv-2-desc": "Dvě velkoformátové TV, přímé přenosy fotbalu, hokeje, MMA i Formule 1. Sledujte svůj tým s přáteli a sklenicí v ruce.",
+            "adv-3-title": "Pohoda a přátelský servis",
+            "adv-3-desc": "Dlouhé otevírací hodiny, milá obsluha a uvolněná atmosféra. Kdo nás jednou navštíví, rád se vrací. Domácí prostředí bez zbytečných okázalostí.",
+            "services-title": "🍻 Naše služby",
+            "service-1-title": "Pravidelné pivní akce",
+            "service-1-desc": "Tématické večery, ochutnávky sezónních speciálů a pivní speciály za skvělé ceny. K tomu utkání, která prostě musíte vidět naživo.",
+            "service-2-title": "Sportovní zóna",
+            "service-2-desc": "Rezervace míst pro větší skupiny fanoušků – sledujte šlágry a důležité zápasy bez obav, že na něco přijdete pozdě.",
+            "service-3-title": "Gurmánské pohoštění",
+            "service-3-desc": "Nabídka teplých i studených jídel – pivní speciality, utopence, tlačenka, klobásy a další tradiční pochutiny k pivu.",
+            "assort-title": "📦 Točený ráj & sortiment",
+            "assort-1-title": "Pivní speciály",
+            "assort-1-item1": "Staropramen 11° (točený)",
+            "assort-1-item2": "Staropramen Nefiltr",
+            "assort-1-item3": "Staropramen Extra Chmel",
+            "assort-1-item4": "Nealko Staropramen",
+            "assort-2-title": "Lihoviny & drinky",
+            "assort-2-item1": "Široký výběr destilátů (rum, vodka, whisky)",
+            "assort-2-item2": "Míchané drinky za příznivé ceny",
+            "assort-2-item3": "Vinný lístek – moravská i zahraniční vína",
+            "assort-3-title": "Ochutnejte k pivu",
+            "assort-3-item1": "Tradiční utopenci s chlebem",
+            "assort-3-item2": "Horké klobásy, tlačenka, sýr",
+            "assort-3-item3": "Nakládaný hermelín a pivní pochutiny",
+            "map-title": "📍 Najdete nás v Holešovicích",
+            address: "Dělnická 541/13, 170 00 Praha 7 - Holešovice, Česko",
+            hours: "Po–Čt 14:00–02:00, Pá–So 14:00–03:00, Ne 14:00–02:00",
+            "footer-tag": "tradiční hospoda srdcem",
+            "footer-note": "Těšíme se na vás! Pravé české pivo, sportovní přenosy a úsměv na tváři."
+        },
+        en: {
+            badge: "🍺 traditional pub in Holešovice",
+            "hero-tagline": "Staropramen · Sports broadcasts · Home atmosphere",
+            "btn-visit": "📍 VISIT MAP & SPACE",
+            "temp-msg": "⭐ Daily 14:00 – 02:00 (Fri+Sat until 03:00) | real Czech beer & relaxing ambiance",
+            "advantages-title": "✨ Why choose us",
+            "adv-1-title": "Beer tapped by masters",
+            "adv-1-desc": "Staropramen 11°, unfiltered lager and non-alcoholic. Each pint poured to perfection – great foam and fresh flavour.",
+            "adv-2-title": "Sport passion",
+            "adv-2-desc": "Two large-screen TVs, live football, hockey, MMA and F1. Cheer for your team with friends and a glass in hand.",
+            "adv-3-title": "Relax & friendly service",
+            "adv-3-desc": "Long opening hours, lovely staff and laid-back vibe. Once you visit, you'll want to come back. True home-like atmosphere.",
+            "services-title": "🍻 Our services",
+            "service-1-title": "Regular beer events",
+            "service-1-desc": "Thematic evenings, seasonal specials tastings and great beer deals. Plus matches you simply must watch live.",
+            "service-2-title": "Sports zone",
+            "service-2-desc": "Reservations for larger fan groups – watch the highlights without missing a moment.",
+            "service-3-title": "Gourmet snacks",
+            "service-3-desc": "Hot and cold dishes – beer specialties, pickled sausages, head cheese, sausages and other traditional pub bites.",
+            "assort-title": "📦 Draught paradise & assortment",
+            "assort-1-title": "Beer specials",
+            "assort-1-item1": "Staropramen 11° (draught)",
+            "assort-1-item2": "Staropramen Unfiltered",
+            "assort-1-item3": "Staropramen Extra Hops",
+            "assort-1-item4": "Staropramen Non-alcoholic",
+            "assort-2-title": "Spirits & cocktails",
+            "assort-2-item1": "Wide selection of spirits (rum, vodka, whisky)",
+            "assort-2-item2": "Mixed drinks at fair prices",
+            "assort-2-item3": "Wine list – Moravian & international wines",
+            "assort-3-title": "Taste with beer",
+            "assort-3-item1": "Traditional pickled sausages with bread",
+            "assort-3-item2": "Hot sausages, head cheese, cheese",
+            "assort-3-item3": "Pickled Hermelín and beer snacks",
+            "map-title": "📍 Find us in Holešovice",
+            address: "Dělnická 541/13, 170 00 Prague 7 - Holešovice, Czech Republic",
+            hours: "Mon–Thu 14:00–02:00, Fri–Sat 14:00–03:00, Sun 14:00–02:00",
+            "footer-tag": "traditional pub at heart",
+            "footer-note": "We look forward to seeing you! Real Czech beer, sports broadcasts and a smile on your face."
+        },
+        de: {
+            badge: "🍺 traditionelle Kneipe in Holešovice",
+            "hero-tagline": "Staropramen · Sportübertragungen · Heimatliche Atmosphäre",
+            "btn-visit": "📍 STANDORT & KARTE BESUCHEN",
+            "temp-msg": "⭐ Täglich 14:00 – 02:00 (Fr+Sa bis 03:00) | echtes tschechisches Bier und gemütliches Beisammensein",
+            "advantages-title": "✨ Warum zu uns kommen",
+            "adv-1-title": "Bier vom Meister gezapft",
+            "adv-1-desc": "Staropramen 11°, unfiltriertes Lager und alkoholfrei. Jeder gezapfte Halbe perfekt – Schaumkrone und frischer Geschmack.",
+            "adv-2-title": "Sportleidenschaft",
+            "adv-2-desc": "Zwei Großbild-TVs, Live-Übertragungen von Fußball, Hockey, MMA und Formel 1. Unterstützen Sie Ihr Team mit Freunden und einem Glas in der Hand.",
+            "adv-3-title": "Gemütlichkeit & freundlicher Service",
+            "adv-3-desc": "Lange Öffnungszeiten, nettes Personal und entspannte Atmosphäre. Wer einmal kommt, kommt gerne wieder.",
+            "services-title": "🍻 Unsere Leistungen",
+            "service-1-title": "Regelmäßige Bierveranstaltungen",
+            "service-1-desc": "Themenabende, Verkostungen saisonaler Spezialitäten und tolle Bierangebote. Dazu Spiele, die man live sehen muss.",
+            "service-2-title": "Sportbereich",
+            "service-2-desc": "Reservierungen für größere Fangruppen – verpassen Sie keine Highlights.",
+            "service-3-title": "Kulinarische Snacks",
+            "service-3-desc": "Warme und kalte Gerichte – Bierspezialitäten, eingelegte Würstchen, Presskopf, Würste und traditionelle Kneipensnacks.",
+            "assort-title": "📦 Bierparadies & Sortiment",
+            "assort-1-title": "Bierspezialitäten",
+            "assort-1-item1": "Staropramen 11° (vom Fass)",
+            "assort-1-item2": "Staropramen Unfiltriert",
+            "assort-1-item3": "Staropramen Extra Hopfen",
+            "assort-1-item4": "Staropramen Alkoholfrei",
+            "assort-2-title": "Spirituosen & Cocktails",
+            "assort-2-item1": "Große Auswahl an Spirituosen (Rum, Wodka, Whisky)",
+            "assort-2-item2": "Mixed Drinks zu fairen Preisen",
+            "assort-2-item3": "Weinkarte – mährische und internationale Weine",
+            "assort-3-title": "Probieren Sie zum Bier",
+            "assort-3-item1": "Traditionelle eingelegte Würstchen mit Brot",
+            "assort-3-item2": "Heiße Würste, Presskopf, Käse",
+            "assort-3-item3": "Eingelegter Hermelín und Biersnacks",
+            "map-title": "📍 Finden Sie uns in Holešovice",
+            address: "Dělnická 541/13, 170 00 Prag 7 - Holešovice, Tschechien",
+            hours: "Mo–Do 14:00–02:00, Fr–Sa 14:00–03:00, So 14:00–02:00",
+            "footer-tag": "traditionelle Kneipe mit Herz",
+            "footer-note": "Wir freuen uns auf Ihren Besuch! Echtes tschechisches Bier, Sportübertragungen und ein Lächeln im Gesicht."
+        },
+        ru: {
+            badge: "🍺 традиционный паб в Голешовице",
+            "hero-tagline": "Staropramen · Спортивные трансляции · Домашняя атмосфера",
+            "btn-visit": "📍 ПОСЕТИТЬ КАРТУ & ПРОСТРАНСТВО",
+            "temp-msg": "⭐ Ежедневно 14:00 – 02:00 (пт+сб до 03:00) | настоящее чешское пиво и уютное место",
+            "advantages-title": "✨ Почему именно мы",
+            "adv-1-title": "Пиво от мастера",
+            "adv-1-desc": "Разливной Staropramen 11°, нефильтрованный лагер и безалкогольное. Каждая кружка налита идеально – отличная пена и свежий вкус.",
+            "adv-2-title": "Спортивная страсть",
+            "adv-2-desc": "Два больших телевизора, прямые трансляции футбола, хоккея, ММА и Формулы-1. Болейте за свою команду с друзьями и бокалом в руке.",
+            "adv-3-title": "Уют и дружелюбный сервис",
+            "adv-3-desc": "Долгие часы работы, приятный персонал и непринуждённая атмосфера. Кто однажды зайдёт, захочет вернуться.",
+            "services-title": "🍻 Наши услуги",
+            "service-1-title": "Регулярные пивные мероприятия",
+            "service-1-desc": "Тематические вечера, дегустации сезонных сортов и отличные предложения. И матчи, которые нужно смотреть вживую.",
+            "service-2-title": "Спортивная зона",
+            "service-2-desc": "Бронирование для больших групп болельщиков – не пропустите важные игры.",
+            "service-3-title": "Вкусные закуски",
+            "service-3-desc": "Горячие и холодные блюда – пивные специалитеты, маринованные колбаски, сальтисон, сосиски и традиционные закуски.",
+            "assort-title": "📦 Разливной рай и ассортимент",
+            "assort-1-title": "Пивные специалитеты",
+            "assort-1-item1": "Staropramen 11° (разливное)",
+            "assort-1-item2": "Staropramen Нефильтрованное",
+            "assort-1-item3": "Staropramen Extra Hops",
+            "assort-1-item4": "Staropramen Безалкогольное",
+            "assort-2-title": "Крепкий алкоголь и коктейли",
+            "assort-2-item1": "Широкий выбор дистиллятов (ром, водка, виски)",
+            "assort-2-item2": "Коктейли по разумным ценам",
+            "assort-2-item3": "Винная карта – моравские и международные вина",
+            "assort-3-title": "Попробуйте к пиву",
+            "assort-3-item1": "Традиционные маринованные колбаски с хлебом",
+            "assort-3-item2": "Горячие сосиски, сальтисон, сыр",
+            "assort-3-item3": "Маринованный гермелин и закуски",
+            "map-title": "📍 Найдите нас в Голешовице",
+            address: "Dělnická 541/13, 170 00 Прага 7 - Голешовице, Чехия",
+            hours: "Пн–Чт 14:00–02:00, Пт–Сб 14:00–03:00, Вс 14:00–02:00",
+            "footer-tag": "традиционная чешская пивная с душой",
+            "footer-note": "Ждём вас! Настоящее чешское пиво, спортивные трансляции и улыбка на лице."
+        }
+    };
+
+    let currentLang = 'cs';
+
+    function updateLanguage(lang) {
+        currentLang = lang;
+        document.querySelectorAll('[data-i18n]').forEach(el => {
+            const key = el.getAttribute('data-i18n');
+            if(translations[lang] && translations[lang][key]) {
+                if(el.tagName === 'INPUT' || el.tagName === 'TEXTAREA') {
+                    el.placeholder = translations[lang][key];
+                } else {
+                    el.innerHTML = translations[lang][key];
+                }
+            }
+        });
+        document.querySelectorAll('.lang-btn').forEach(btn => {
+            btn.classList.toggle('active', btn.getAttribute('data-lang') === lang);
+        });
+        localStorage.setItem('pub-lang', lang);
+    }
+
+    document.querySelectorAll('.lang-btn').forEach(btn => {
+        btn.addEventListener('click', () => updateLanguage(btn.getAttribute('data-lang')));
+    });
+
+    // preloader & particles & AOS
+    window.addEventListener('load', () => {
+        const preloader = document.getElementById('preloader');
+        if(preloader) {
+            setTimeout(() => {
+                preloader.classList.add('hide');
+                setTimeout(() => preloader.style.display = 'none', 850);
+            }, 1800);
+        }
+        AOS.init({ duration: 800, once: true, offset: 30 });
+
+        // animated bubbles
+        const partContainer = document.getElementById('particlesContainer');
+        for(let i=0; i<58; i++) {
+            const bubble = document.createElement('div');
+            bubble.classList.add('bubble');
+            const wh = Math.floor(Math.random() * 45) + 14;
+            bubble.style.width = wh + 'px';
+            bubble.style.height = wh + 'px';
+            bubble.style.left = Math.random() * 100 + '%';
+            bubble.style.animationDuration = Math.random() * 19 + 14 + 's';
+            bubble.style.animationDelay = Math.random() * 12 + 's';
+            bubble.style.opacity = Math.random() * 0.35;
+            partContainer.appendChild(bubble);
+        }
+        const savedLang = localStorage.getItem('pub-lang');
+        if(savedLang && translations[savedLang]) updateLanguage(savedLang);
+        else updateLanguage('cs');
+    });
+
+    // smooth scroll to anchors
+    document.querySelectorAll('a[href^="#map-local"], a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+            const hash = this.getAttribute('href');
+            if(hash === '#' || hash === '' || !hash.startsWith('#')) return;
+            e.preventDefault();
+            const target = document.querySelector(hash);
+            if(target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+    });
+</script>
+</body>
+</html>
